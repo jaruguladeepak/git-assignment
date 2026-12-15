@@ -1,0 +1,20 @@
+PROJECT INFORMATION
+
+Project Name: Git and GitHub Assignment
+
+Student Name: Your Name
+
+Course: B.Tech Computer Science
+
+Subject: Git and GitHub
+
+Description:
+This project demonstrates the basic operations of Git and GitHub, including repository creation, cloning, file modification, committing, and pushing changes.
+
+Tools Used:
+1. Git
+2. GitHub
+3. Visual Studio Code
+
+Objective:
+To learn version control and understand how developers collaborate using Git and GitHub.
