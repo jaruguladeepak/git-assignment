@@ -1,20 +1,32 @@
 PROJECT INFORMATION
+===================
 
 Project Name: Git and GitHub Assignment
+Repository:   https://github.com/jaruguladeepak/git-assignment.git
 
 Student Name: Your Name
-
-Course: B.Tech Computer Science
-
-Subject: Git and GitHub
+Course:       B.Tech Computer Science
+Subject:      Git and GitHub
 
 Description:
-This project demonstrates the basic operations of Git and GitHub, including repository creation, cloning, file modification, committing, and pushing changes.
+This project demonstrates the complete Git and GitHub workflow, including
+repository creation, cloning a remote repository locally, inspecting and
+updating files, verifying diffs, staging, committing, and pushing changes
+back to GitHub.
+
+Purpose of the Practical:
+- Gain hands-on experience with distributed version control using Git.
+- Understand how local working trees, staging areas, and commit histories
+  synchronize with remote repositories on GitHub.
+- Practice clean commit workflows and verification commands (`git status`,
+  `git diff`, `git log`).
 
 Tools Used:
-1. Git
-2. GitHub
-3. Visual Studio Code
+1. Git (Version Control System)
+2. GitHub (Remote Repository Hosting)
+3. Google Antigravity IDE / Visual Studio Code (Code Editing & Terminal)
 
 Objective:
-To learn version control and understand how developers collaborate using Git and GitHub.
+To learn version control fundamentals and understand how developers track
+changes, maintain clean project history, and collaborate effectively using
+Git and GitHub.

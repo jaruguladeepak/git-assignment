@@ -1,61 +1,267 @@
-&#x20;\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git and GitHub Practical Assignment</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-alt: #273449;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --border: rgba(148, 163, 184, 0.2);
+        }
 
-\<html lang="en"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Git and GitHub Assignment\</title>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-```
-<style>
-    body {
-        font-family: Arial, sans-serif;
-        background-color: #f2f2f2;
-        text-align: center;
-        padding: 50px;
-    }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg) 60%);
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            padding: 2.5rem 1.25rem;
+        }
 
-    .container {
-        background-color: white;
-        padding: 30px;
-        border-radius: 10px;
-        max-width: 600px;
-        margin: auto;
-    }
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
 
-    h1 {
-        color: #24292e;
-    }
+        header {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
 
-    p {
-        color: #555;
-        line-height: 1.6;
-    }
-</style>
-```
+        .badge {
+            display: inline-block;
+            background: var(--accent-soft);
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.75rem;
+            border-radius: 999px;
+            margin-bottom: 0.9rem;
+        }
 
-\</head>
+        h1 {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: #ffffff;
+        }
 
-\<body>
+        .subtitle {
+            color: var(--muted);
+            font-size: 1.05rem;
+        }
 
-```
-<div class="container">
-    <h1>Welcome to My GitHub Assignment!</h1>
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 1.75rem 2rem;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+        }
 
-    <p>
-        This webpage is created as part of my
-        Git and GitHub practical assignment.
-    </p>
+        h2 {
+            font-size: 1.25rem;
+            color: var(--accent);
+            margin-bottom: 0.85rem;
+        }
 
-    <h2>What I Learned</h2>
+        p {
+            color: #cbd5e1;
+            margin-bottom: 0.75rem;
+        }
 
-    <p>
-        I learned how to create repositories,
-        clone projects, modify files, commit changes,
-        and push updates using Git.
-    </p>
+        p:last-child {
+            margin-bottom: 0;
+        }
 
-    <p>
-        Git and GitHub help developers manage
-        project versions and collaborate efficiently.
-    </p>
-</div>
-```
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
 
-\</body> \</html>
+        .step {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem 1.1rem;
+        }
+
+        .step-num {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 0.25rem;
+        }
+
+        .step h3 {
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+            color: #ffffff;
+        }
+
+        .step p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        .cmd-list {
+            list-style: none;
+            display: grid;
+            gap: 0.65rem;
+        }
+
+        .cmd-list li {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.6rem;
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.7rem 1rem;
+        }
+
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.9rem;
+            color: var(--accent);
+            background: rgba(15, 23, 42, 0.7);
+            padding: 0.15rem 0.45rem;
+            border-radius: 6px;
+        }
+
+        .cmd-desc {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.88rem;
+            padding-top: 0.5rem;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 1.25rem 0.9rem;
+            }
+            header, .card {
+                padding: 1.35rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <header>
+            <span class="badge">College Practical Assignment</span>
+            <h1>Git and GitHub Workflow</h1>
+            <p class="subtitle">
+                Demonstrating distributed version control from cloning a remote repository to pushing verified local commits.
+            </p>
+        </header>
+
+        <section class="card">
+            <h2>Assignment Objective</h2>
+            <p>
+                This practical demonstrates the complete Git and GitHub workflow: cloning an existing remote repository,
+                inspecting and improving project files locally, verifying changes with diffs, staging and committing
+                updates, and pushing the committed history back to GitHub.
+            </p>
+        </section>
+
+        <section class="card">
+            <h2>Workflow Explanation</h2>
+            <div class="workflow-steps">
+                <div class="step">
+                    <div class="step-num">Step 1</div>
+                    <h3>Clone</h3>
+                    <p>Download the remote GitHub repository to the local workspace.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">Step 2</div>
+                    <h3>Modify &amp; Diff</h3>
+                    <p>Update project files and review exact line changes before staging.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">Step 3</div>
+                    <h3>Stage &amp; Commit</h3>
+                    <p>Add modified files to the staging area and record a descriptive commit.</p>
+                </div>
+                <div class="step">
+                    <div class="step-num">Step 4</div>
+                    <h3>Push &amp; Verify</h3>
+                    <p>Upload commits to GitHub and confirm a clean working tree.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Key Git Commands Used</h2>
+            <ul class="cmd-list">
+                <li>
+                    <code>git clone &lt;url&gt;</code>
+                    <span class="cmd-desc">Clone the remote repository onto the local machine.</span>
+                </li>
+                <li>
+                    <code>git status</code>
+                    <span class="cmd-desc">Inspect modified, staged, and untracked files.</span>
+                </li>
+                <li>
+                    <code>git diff</code>
+                    <span class="cmd-desc">Review unstaged line-by-line changes before staging.</span>
+                </li>
+                <li>
+                    <code>git add README.md about.txt index.html</code>
+                    <span class="cmd-desc">Stage the updated files for the next commit.</span>
+                </li>
+                <li>
+                    <code>git commit -m "Update files for Git and GitHub practical"</code>
+                    <span class="cmd-desc">Record staged changes in the local repository history.</span>
+                </li>
+                <li>
+                    <code>git push origin main</code>
+                    <span class="cmd-desc">Push the local commits to the remote main branch on GitHub.</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="card">
+            <h2>Conclusion</h2>
+            <p>
+                By completing this workflow locally and syncing with GitHub, developers gain reliable version history,
+                clear change tracking, and a repeatable process for collaborating on software projects.
+            </p>
+        </section>
+
+        <footer>
+            Git &amp; GitHub Practical &bull; B.Tech Computer Science
+        </footer>
+    </main>
+</body>
+</html>
