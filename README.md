@@ -4,7 +4,7 @@
 To understand and demonstrate the complete Git and GitHub version control workflow by cloning a remote repository, inspecting and modifying project files locally, staging and committing changes, and pushing the updated repository back to GitHub.
 
 ## Description
-This repository demonstrates end-to-end version control operations using Git and GitHub. Starting from a remote repository hosted on GitHub, the project is cloned to a local machine, updated across all three core files (`README.md`, `about.txt`, and `index.html`), verified with `git status` and `git diff`, committed to the local branch, and pushed back to the `origin` remote.
+This repository demonstrates end-to-end versionhkuguyfufufufufgkufujfui control operations using Git and GitHub. Starting from a remote repository hosted on GitHub, the project is cloned to a local machine, updated across all three core files (`README.md`, `about.txt`, and `index.html`), verified with `git status` and `git diff`, committed to the local branch, and pushed back to the `origin` remote.
 
 ## Files in this Repository
 1. `README.md` — Project overview, workflow documentation, and Git command reference.
